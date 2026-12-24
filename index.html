@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://fullmodel-star.github.io/english-apps/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fullmodel-star.github.io/english-apps/">
+<meta property="og:site_name" content="英語App家族｜稜線">
+<meta property="og:title" content="英語App家族｜稜線">
+<meta property="og:description" content="稜線英語學習App對外作品集入口。">
+<meta property="og:image" content="https://fullmodel-star.github.io/english-apps/og-english-public.png?v=20261202">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="英語App家族｜稜線">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英語App家族｜稜線">
+<meta name="twitter:description" content="稜線英語學習App對外作品集入口。">
+<meta name="twitter:image" content="https://fullmodel-star.github.io/english-apps/og-english-public.png?v=20261202">
+<meta name="twitter:image:alt" content="英語App家族｜稜線">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171f1b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="英語一點通">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>英語 App 家族</title>
+<style>
+/* 紙本手冊版（2026-12-23）。深淺色：跟系統；html[data-theme] 有設定時以它為準。
+   字型是依本頁用字做的子集，改了頁面文字要重跑 scripts/subset_fonts.py。 */
+@font-face{font-family:'HubSerif';font-weight:400 900;font-display:swap;src:url(vendor/fonts/noto-serif-tc.woff2) format('woff2')}
+@font-face{font-family:'HubSans';font-weight:400 700;font-display:swap;src:url(vendor/fonts/noto-sans-tc.woff2) format('woff2')}
+@font-face{font-family:'HubHand';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/lxgw-1.woff2) format('woff2');unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+A9,U+B7,U+2013,U+2014,U+2026,U+2192,U+3000,U+3001,U+3002,U+300C,U+300D,U+30FB,U+4E00,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E14,U+4E16,U+4E2D,U+4E3B,U+4E45,U+4E4B,U+4E5F,U+4E86,U+4E8B,U+4E94,U+4EA4,U+4EBA,U+4ECA,U+4ECB,U+4ECD,U+4EE3,U+4EE5,U+4EFB,U+4EFD,U+4F46,U+4F55,U+4F5C,U+4F60,U+4F7F,U+4F86,U+4F8B,U+4F9B,U+4F9D,U+4FC2,U+500B,U+5012,U+5099,U+50B3,U+50C5,U+5100,U+5148,U+514D,U+5165,U+5167,U+5168,U+516C,U+5171,U+5176,U+51FA,U+5206,U+5229,U+5230,U+524D,U+5275,U+5283,U+529B,U+529F,U+52A0,U+52A9,U+52D5,U+52D9,U+52FF,U+5316,U+5340,U+5347,U+5361,U+5373,U+5377,U+539F,U+53C3,U+53CA,U+53CB,U+53D6,U+53E3,U+53E5,U+53EA,U+53EC,U+53EF,U+5404,U+5408,U+540C,U+540D,U+542B,U+544A,U+547C,U+54EA,U+5546,U+554F,U+555F,U+559A,U+55AE,U+5668,U+56DE,U+570B,U+570D,U+5712,U+5716,U+5728,U+5730,U+5747,U+578B,U+57FA,U+5831,U+5834,U+5854,U+5883,U+5916,U+591A,U+5927,U+5929,U+5931,U+597D,U+59CB,U+5B50,U+5B57,U+5B58,U+5B78,U+5B88,U+5B89,U+5B8C,U+5B98,U+5B9A,U+5BB6,U+5BB9,U+5BC6,U+5BE6,U+5BEB,U+5C0B,U+5C0D,U+5C0F,U+5C31,U+5C3E,U+5C40,U+5C46,U+5C6C,U+5DF1,U+5DF2,U+5E03,U+5E38,U+5E73,U+5E74,U+5E7E,U+5E95}
+@font-face{font-family:'HubHand';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/lxgw-2.woff2) format('woff2');unicode-range:U+5EA6,U+5EAB,U+5EAD,U+5F0F,U+5F15,U+5F31,U+5F35,U+5F59,U+5F85,U+5F8C,U+5F9E,U+5FC3,U+5FC5,U+5FCD,U+5FEB,U+6025,U+6027,U+60C5,U+60F3,U+610F,U+611F,U+6170,U+6210,U+6211,U+6216,U+6230,U+6232,U+6240,U+624B,U+6253,U+6258,U+626E,U+627E,U+628A,U+62DB,U+6307,U+6309,U+6388,U+6389,U+6392,U+63A5,U+63D0,U+63DB,U+641C,U+64B0,U+64EC,U+652F,U+653E,U+6551,U+6559,U+6563,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B7,U+65B9,U+65C5,U+65CF,U+65E5,U+660E,U+6613,U+662F,U+6642,U+66C6,U+6703,U+6708,U+6709,U+672A,U+672C,U+6750,U+677F,U+6790,U+67E5,U+6821,U+684C,U+689D,U+696D,U+69CB,U+6A19,U+6A21,U+6A23,U+6A5F,U+6A94,U+6AA2,U+6B0A,U+6B21,U+6B3E,U+6B49,U+6B61,U+6B63,U+6B77,U+6B78,U+6BCF,U+6C38,U+6C42,U+6C92,U+6CBF,U+6CD5,U+6D3B,U+6D88,U+6E05,U+6E2C,U+6E90,U+6E96,U+6F14,U+700F,U+70BA,U+7121,U+7136,U+7247,U+7248,U+7368,U+7378,U+7387,U+738B,U+73A9,U+73ED,U+73FE,U+751F,U+7528,U+7531,U+754C,U+7559,U+756B,U+7576,U+767C,U+767D,U+7684,U+7686,U+76CA,U+76EE,U+76F4,U+770B,U+771F,U+77E5,U+78BA,U+78BC,U+790E,U+793A,U+793E,U+795E,U+798F,U+79D1,U+7A0B,U+7A1C,U+7A31,U+7A3F,U+7ACB,U+7AD9,U+7AEF,U+7B26,U+7B2C,U+7B49,U+7B54,U+7BC4,U+7D00,U+7D04,U+7D1A,U+7D66,U+7D93,U+7DB1,U+7DDA,U+7DE8,U+7DF4,U+7F6E,U+7FD2,U+7FFB,U+8003,U+8005,U+8072,U+8077,U+807D,U+80B2,U+80FD,U+81EA,U+8207,U+8272,U+82F1,U+8457,U+884C,U+8853,U+885B,U+8868,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+898B,U+898F,U+89BD,U+89C0,U+89D2,U+89E3,U+8A08,U+8A3A,U+8A5E,U+8A66,U+8A71,U+8A73,U+8A9E,U+8AA4,U+8AAA,U+8AB2,U+8ACB,U+8B49,U+8B6F,U+8B80,U+8CAC,U+8CBB,U+8CC7,U+8D77,U+8DE8,U+8EAB,U+8F09,U+8F14,U+8FA6,U+8FCE,U+8FD1,U+9014,U+9019,U+901A,U+9032,U+904A,U+904E,U+9053,U+9078,U+9080,U+9084,U+908A,U+90A3,U+90E8,U+90F5,U+90FD,U+91AB,U+91CD,U+91CF,U+9280,U+929C,U+9304,U+932F,U+9375,U+9418,U+958B,U+9593,U+95B1,U+95D6,U+95DC}
+@font-face{font-family:'HubHand';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/lxgw-3.woff2) format('woff2');unicode-range:U+9632,U+9678,U+968E,U+9694,U+969B,U+96A8,U+96B8,U+96C6,U+96E2,U+96E3,U+96F2,U+975E,U+9762,U+97F3,U+9801,U+9808,U+983B,U+984C,U+985E,U+9A57,U+9AD8,U+9B54,U+9EDE,U+9F4A,U+FF08,U+FF09,U+FF0B,U+FF0C,U+FF0D,U+FF0F,U+FF1A,U+FF1B,U+FF1F,U+FF5C}
+@font-face{font-family:'HubNum';font-style:italic;font-weight:900;font-display:swap;src:url(vendor/fonts/fraunces-italic-1.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E}
+@font-face{font-family:'HubNum';font-style:normal;font-weight:900;font-display:swap;src:url(vendor/fonts/fraunces-1.woff2) format('woff2');unicode-range:U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E}
+:root{color-scheme:light;
+  --paper:#f4eee0;--ink:#22332b;--sub:#43534a;--card:#fffaf0;--edge:#22332b;--rule:rgba(34,51,43,.4);--lines:rgba(34,51,43,.045);
+  --note:#8a3322;--red:#a83d28;--hl:#eac372;--solid:#22332b;--on-solid:#fffaf0;
+  --t0:#2f5d4a;--t1:#a83d28;--t2:#35567a;--t3:#7a4a6d;--t4:#805a14;--t5:#276066;--t6:#6b4b36;
+  --serif:'HubSerif','Noto Serif TC','Songti TC',serif;--sans:'HubSans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --hand:'HubHand','LXGW WenKai TC','HubSerif',serif;--num:'HubNum','HubSerif',serif}
+@media(prefers-color-scheme:dark){html:not([data-theme]){color-scheme:dark;--paper:#171f1b;--ink:#ece5d3;--sub:#c0c9be;--card:#222d27;--edge:#9aa596;--rule:rgba(236,229,211,.28);--lines:rgba(236,229,211,.035);--note:#f0a58f;--red:#f0987f;--hl:rgba(222,154,69,.45);--solid:#ece5d3;--on-solid:#171f1b;--t0:#8fc7a8;--t1:#f0987f;--t2:#a3c1e4;--t3:#d8aac9;--t4:#e3b862;--t5:#8acbd1;--t6:#d9b397}html:not([data-theme]) .on-light{display:none!important}html:not([data-theme]) .on-dark{display:block!important}html:not([data-theme]) .art .band{stroke:#9aa596}html:not([data-theme]) .art .air{stroke:#9aa596}html:not([data-theme]) .art ellipse{fill:#000;opacity:.35}html:not([data-theme]) .mark{box-shadow:inset 6px 0 0 #0003,0 0 0 1px #ece5d340}}
+html[data-theme="dark"]{color-scheme:dark;--paper:#171f1b;--ink:#ece5d3;--sub:#c0c9be;--card:#222d27;--edge:#9aa596;--rule:rgba(236,229,211,.28);--lines:rgba(236,229,211,.035);--note:#f0a58f;--red:#f0987f;--hl:rgba(222,154,69,.45);--solid:#ece5d3;--on-solid:#171f1b;--t0:#8fc7a8;--t1:#f0987f;--t2:#a3c1e4;--t3:#d8aac9;--t4:#e3b862;--t5:#8acbd1;--t6:#d9b397}html[data-theme="dark"] .on-light{display:none!important}html[data-theme="dark"] .on-dark{display:block!important}html[data-theme="dark"] .art .band{stroke:#9aa596}html[data-theme="dark"] .art .air{stroke:#9aa596}html[data-theme="dark"] .art ellipse{fill:#000;opacity:.35}html[data-theme="dark"] .mark{box-shadow:inset 6px 0 0 #0003,0 0 0 1px #ece5d340}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--paper)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 16px/1.65 var(--serif);-webkit-text-size-adjust:100%;overflow-x:hidden;color:var(--ink);background:var(--paper) linear-gradient(var(--lines) 1px,transparent 1px);background-size:100% 32px}
+a{color:inherit}[hidden]{display:none!important}svg{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.rl-appbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:3px double var(--ink)}
+.rl-glyph{width:42px;height:42px;object-fit:contain}
+.rl-appbar h1{font-size:19px;line-height:1.25;min-width:0}.rl-appbar small{display:block;font-size:14px;font-weight:400}
+.sp{flex:1}
+.on-dark{display:none!important}
+.tb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%;flex:0 0 44px}
+.hero{padding-top:14px}
+.hero h2{font-size:34px;line-height:1.3;font-weight:900;letter-spacing:1px}
+.hero h2 u{text-decoration:none;background:linear-gradient(transparent 66%,var(--hl) 66% 92%,transparent 92%)}
+.note{font-family:var(--hand);font-size:18px;margin-top:2px;color:var(--note)}
+.art{width:100%;max-width:196px;margin:0 auto}
+.pick h3{font-size:18px;margin:2px 0 8px}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.who a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;min-height:58px;padding:4px 12px;background:var(--card);border:1.5px solid var(--edge);border-radius:4px 14px 4px 4px;box-shadow:3px 3px 0 var(--edge)}
+.who b{font-size:19px;font-weight:900;line-height:1.3}.who span{font-size:15px;color:var(--sub);line-height:1.4}
+.who a.wide{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+.wcbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;font-size:15px;line-height:1.5;background:var(--card);border:1.5px solid var(--edge);border-left:5px solid var(--red);border-radius:4px}.wcbar span{flex:1;min-width:0}.wcbar button{min-height:44px;min-width:64px;padding:0 12px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;font-weight:700}
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#DE9A45;color:#1f2a24;min-height:66px;padding:6px 10px;border:2px solid #22332b;border-radius:6px;margin-top:14px}
+.cta b{font-size:18px}.cta span{font-size:15px}
+.tip{font-family:var(--hand);font-size:17px;margin:22px 0;border-left:4px solid var(--red);padding:4px 0 4px 14px}
+.prog{font-size:16px;border-block:1px solid var(--rule);padding:10px 0}.prog{display:flex;flex-wrap:wrap;gap:0 18px}.prog span{white-space:nowrap}
+.prog b{font-family:var(--num);font-size:19px}
+.search{display:block;width:100%;min-height:50px;margin:16px 0 8px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;font-size:17px}
+.search::placeholder{color:var(--sub);opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:0 18px}
+.chips a{min-height:44px;min-width:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red)}
+.chips a.on{font-weight:900;text-decoration-thickness:3px}
+#offbar{margin:12px 0 0;padding:10px 14px;border:1.5px dashed var(--edge);background:var(--card)}
+section.grp{margin-top:30px;scroll-margin-top:64px}
+section.grp h2{display:flex;align-items:baseline;gap:12px;font-size:23px;font-weight:900;border-bottom:2.5px solid var(--t);color:var(--t)}
+section.grp h2 i{font-family:var(--num);font-size:44px;font-weight:900;line-height:1.1}
+.g0{--t:var(--t0);--m:#2f5d4a}.g1{--t:var(--t1);--m:#a83d28}.g2{--t:var(--t2);--m:#35567a}.g3{--t:var(--t3);--m:#7a4a6d}.g4{--t:var(--t4);--m:#805a14}.g5{--t:var(--t5);--m:#276066}.g6{--t:var(--t6);--m:#6b4b36}
+ul{list-style:none}
+.app a{display:flex;gap:13px;align-items:center;text-decoration:none;padding:14px 0;border-bottom:1px dashed var(--rule);min-height:76px}
+.mark{flex:0 0 60px;height:66px;display:grid;place-items:center;background:var(--m);color:#fffaf0;font-family:var(--num);font-weight:900;font-size:19px;border-radius:3px 9px 9px 3px;box-shadow:inset 6px 0 0 #0003;padding-left:5px}
+.tx{flex:1;min-width:0}.nm{display:block;font-size:18px;line-height:1.45}
+.ds{display:block;font-size:15px;color:var(--sub);line-height:1.6;font-family:var(--sans)}
+.ar{font-size:20px;color:var(--t)}
+a.card.nc .mark,a.card.nc .ar{opacity:.45}
+a.card.nc .tx::after{content:"需連網";display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;margin-top:4px;border:1px solid var(--edge);border-radius:99px}
+.who a.nc span::after,.cta.nc span::after{content:"・需連網";font-weight:700}
+.empty{margin-top:30px;text-align:center}
+.sugRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.sugBtn,.btn{min-height:46px;min-width:56px;padding:0 18px;border-radius:6px;border:1.5px solid var(--edge);background:var(--card)}
+.empty .btn{margin-top:14px}
+.end{margin-top:34px;border-top:3px double var(--ink);padding-top:16px}
+.install{width:100%;min-height:52px;border:2px solid var(--solid);background:var(--solid);color:var(--on-solid);border-radius:6px;font-size:17px;margin-bottom:8px}
+.hubmore{border-bottom:1.5px solid var(--ink);scroll-margin-top:60px}
+.hubmore>summary{font-size:17px;font-weight:700}
+.hubmore>summary::after,.dwords>summary::after{content:"＋";font-size:20px}
+.hubmore[open]>summary::after,.dwords[open]>summary::after{content:"－"}
+.more-in{padding:4px 0 18px}
+.more-in h3{font-size:18px;margin:14px 0 6px}
+.more-in h4{font-size:16px;margin:14px 0 6px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.dstat{text-align:center;background:var(--card);border:1.5px solid var(--edge);border-radius:4px 14px 4px 4px;padding:10px 4px}
+.dstat b{display:block;font-family:var(--num);font-size:28px;line-height:1.2}.dstat span{font-size:15px;color:var(--sub)}
+.warn,.warn b{color:var(--red)}
+.dapp{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 0;border-bottom:1px dashed var(--rule);text-decoration:none}
+.dapp i{width:10px;height:36px;flex:0 0 10px;background:var(--c);border-radius:2px}
+.dapp div{min-width:0}.dapp .dnm{font-weight:700}.dapp .dmeta{font-size:15px;color:var(--sub);font-family:var(--sans)}
+.dapp .dgo{margin-left:auto;white-space:nowrap;font-size:15px;color:var(--red)}
+.wchip{display:inline-block;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:2px 9px;margin:4px 4px 0 0;font-size:15px;overflow-wrap:anywhere}
+.hint{font-size:15px;font-family:var(--sans);color:var(--sub)}
+.bkrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bkrow .btn{flex:1;min-width:140px}.bkrow .btn:disabled{opacity:.5;cursor:default}
+#bkfile{display:none}
+#bkmsg{font-size:15px;margin-top:8px;white-space:pre-wrap}#bkmsg.ok{color:var(--t0)}#bkmsg.bad{color:var(--red)}
+.tags{display:flex;gap:18px;justify-content:center;margin:20px 0 8px;font-family:var(--hand);font-size:18px;color:var(--note)}
+.count{margin-top:12px;font-size:15px;text-align:center}
+.rl-signature{text-align:center;margin-top:28px;padding:36px 0 calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+.sig{display:flex;justify-content:center;align-items:center;gap:18px}
+.sig .mk{display:flex;flex-direction:column;align-items:center}.sig img{object-fit:contain}.sig .mk b{font-size:14px}.sig .mk i{font-style:normal;font-size:14px;letter-spacing:2px;color:var(--sub)}
+.sig .rl-sig-rule{width:2px;height:84px;background:#DE9A45}
+.rl-sig-quote{font-size:18px;font-weight:700;text-align:left}
+.rl-sig-by{margin:14px 0;letter-spacing:3px;font-size:14px}
+.fine{font-size:15px;max-width:660px;margin:12px auto;text-align:left}
+.rl-signature .rl-disc{max-width:660px;margin:0 auto}
+.rl-signature .rl-disc>summary{min-height:44px;font-size:15px}
+.rl-signature .rl-disc>summary::after{content:"\203A"}
+.mail{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+dialog{margin:auto;width:min(380px,92vw);max-height:88vh;overflow:auto;border:2px solid var(--edge);border-radius:6px 18px 6px 6px;background:var(--card);color:var(--ink);padding:22px 20px 18px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{font-size:21px;font-weight:900;margin-bottom:8px;text-align:center}
+dialog p,dialog li{font-size:16px;margin-top:8px}
+dialog ol{padding-left:22px;list-style:decimal}
+dialog .btn{width:100%;margin-top:16px;background:var(--solid);color:var(--on-solid)}
+#famUpdateBanner{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--edge);border-radius:6px;padding:10px 12px}
+#famUpdateBanner div{flex:1;min-width:0;font-size:15px}#famUpdateBanner .btn{padding:0 12px;min-width:44px}
+@media(max-width:359px){.wrap{padding:0 12px}.rl-appbar{gap:0}.rl-appbar .rl-glyph{width:36px;height:36px;margin-right:6px}.dstat b{font-size:24px}.bkrow .btn{min-width:100%}}
+.chips{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+@media(max-width:759px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips a{white-space:nowrap;flex:none}}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:center;padding-top:36px}
+  .hero h2{font-size:64px}.note{font-size:22px}.art{max-width:460px}
+  .pick{grid-column:1/-1;margin-top:28px}
+  .who{grid-template-columns:repeat(4,1fr)}
+  .who a.wide{grid-column:span 2;flex-direction:column;align-items:flex-start;justify-content:center}
+  .cta{max-width:420px}
+  #list{columns:2;column-gap:56px;margin-top:30px}
+  section.grp{break-inside:avoid;margin:0 0 34px;padding-top:4px}
+  #list.searching{columns:1}
+  #list.searching ul{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+}
+@media(min-width:900px){.who a{min-height:84px;padding:8px 16px}.who b{font-size:22px}}
+</style>
+<!--RL_DISC_START--><style>.rl-disc{display:block}.rl-disc>summary{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:0 auto;min-height:36px;padding:6px 14px;box-sizing:border-box;border:1px solid rgba(130,130,130,.35);border-radius:999px;font-size:13px;letter-spacing:1px;line-height:1.4;cursor:pointer;list-style:none;color:inherit;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.rl-disc>summary::-webkit-details-marker{display:none}.rl-disc>summary::after{content:"\203A";display:inline-block;font-size:16px;line-height:1;transition:transform .2s}.rl-disc[open]>summary::after{transform:rotate(90deg)}.rl-disc>summary:hover{border-color:rgba(130,130,130,.6)}.rl-disc>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}.rl-disc>.rl-disc-body{margin:10px 0 0;text-align:justify}</style><!--RL_DISC_END-->
+</head>
+<body>
+<div class="wrap">
+<header class="rl-appbar">
+  <img class="on-light rl-glyph" src="rl-mark-everest-navy.png" width="42" height="42" alt=""><img class="on-dark rl-glyph" src="rl-mark-everest-white.png" width="42" height="42" alt="">
+  <h1>英語一點通<small>單字・文法・會考</small></h1>
+  <span class="sp"></span>
+  <button type="button" class="tb" id="helpBtn" aria-label="使用說明"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/></svg></button>
+  <button type="button" class="tb" id="shareBtn" aria-label="分享到LINE" title="分享到LINE"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1.8.2.7.5.6 1.7 0 .4 3.9-1.8 7.1-5.1 1.7-1.4 2.8-2.5 2.8-3.7C21 7.2 17 4 12 4z"/></svg></button>
+  <a class="tb" aria-label="回報問題給開發者" title="回報問題給開發者" href="mailto:weiwynn8899@gmail.com?subject=App%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1%EF%BC%8D922_english-public"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17h.01"/></svg></a>
+</header>
+<main>
+<p class="wcbar" id="wcbar" hidden><span><b>歡迎！</b>用下方搜尋或分區找 App；「我的進度」看學習儀表板；頁底可加到桌面。</span><button type="button" id="wcok">知道了</button></p>
+<div class="hero">
+  <div><h2>今天，<br><u>讀一點英文</u></h2><p class="note">選你的身分，直接開始。</p></div>
+<svg class="art" viewBox="0 0 320 236" role="img" aria-label="翻開的筆記本、鉛筆、耳機與熱茶">
+<ellipse cx="166" cy="218" rx="146" ry="13" fill="#1f3b30" opacity=".09"/>
+<g stroke="#22332b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 196 46 74q52-16 112 6 62-24 118-8l22 122q-66-14-138 12-70-24-138-10z" fill="#2f5d4a"/>
+<path d="M36 186 56 70q50-12 102 10v122q-58-22-122-16z" fill="#fffaf0"/><path d="M158 80q52-22 106-12l20 118q-64-8-126 16z" fill="#fdf4e2"/>
+<g stroke="#9db0a4" stroke-width="1.8" fill="none"><path d="M62 118q38-5 80 7M58 138q40-4 84 8M54 158q40-3 88 9M176 118q40-13 82-9M177 141q42-12 85-8"/></g>
+<text x="60" y="106" font-family="HubNum,serif" font-style="italic" font-weight="900" font-size="30" fill="#22332b" stroke="none" transform="rotate(5 90 100)">Aa Bb</text>
+<path d="M184 172l74-78 15 14-74 78-21 8z" fill="#e2a23c"/><path d="M184 172l15 14-21 8z" fill="#f6dcb4"/><path d="M258 94l8-8q4-3 8 0l7 7q3 4 0 8l-8 7z" fill="#b4452f"/>
+<path class="band" d="M100 56C92 2 190-4 196 48" fill="none" stroke-width="7"/><rect x="86" y="38" width="26" height="34" rx="11" fill="#b4452f"/><rect x="184" y="32" width="26" height="34" rx="11" fill="#b4452f"/>
+<path d="M264 190h40v18q-3 18-20 18t-20-18z" fill="#fffaf0"/><path class="air" d="M304 194q14 0 10 12t-14 8" fill="none"/><path class="air" d="M276 180q-7-9 1-16m13 16q-7-9 1-16" fill="none" stroke-width="2"/></g></svg>
+  <div class="pick">
+    <h3>我是／我要…</h3>
+    <div class="who">
+      <a data-hub href="https://fullmodel-star.github.io/english1200/"><b>國小</b><span>國小1200</span></a>
+      <a data-hub href="https://fullmodel-star.github.io/english2000/"><b>國中</b><span>國中2000</span></a>
+      <a data-hub href="https://fullmodel-star.github.io/cap-english/"><b>會考</b><span>國中會考複習</span></a>
+      <a data-hub href="https://fullmodel-star.github.io/english6000/"><b>高中</b><span>高中6000</span></a>
+      <a data-hub href="https://fullmodel-star.github.io/gsat-english/"><b>學測</b><span>學測複習</span></a>
+      <a data-hub href="https://fullmodel-star.github.io/toeic-vocab/"><b>上班族</b><span>職場英文單字</span></a>
+      <a data-hub class="wide" href="https://fullmodel-star.github.io/travel-english/"><b>出國旅行</b><span>旅遊英文</span></a>
+    </div>
+    <a data-hub class="cta" id="cta" href="https://fullmodel-star.github.io/english2000/" hidden><b></b><span>接著上次的進度</span></a>
+  </div>
+</div>
+<p class="tip"><b>第一次來？</b>國小從「國小1200」、國中從「國中2000」開始；準備會考或學測，直接點「會考／學測」區。每一張卡都能單獨使用。</p>
+<p class="prog" id="prog"></p>
+<input class="search" id="q" type="search" aria-label="搜尋 App" placeholder="搜尋 App（單字、文法、會考…）">
+<nav class="chips" id="chips" aria-label="分區快速跳轉"></nav>
+<div id="offbar" role="status" hidden><b>目前離線</b>：標「需連網」的 App 還沒在這台裝置開過，要連上網路開一次後才能離線用；其他的可以照常開。</div>
+<div id="list"></div>
+
+<div class="end">
+  <button type="button" class="install" id="installBtn" hidden></button>
+  <details class="hubmore" id="hubmore"><summary>我的學習儀表板與備份</summary>
+  <div class="more-in">
+    <div id="dash"></div>
+    <div id="review"></div>
+    <h3>備份與還原</h3>
+    <p class="hint">一鍵備份<b>全部 App</b> 的學習紀錄（進度、錯題本、忍者 XP）。換手機或清快取前先備份 —— 沒有備份的話，資料清掉就<b>永久消失</b>。<br>備份檔已用通行密碼加密，放雲端也安全。</p>
+    <div class="bkrow"><button type="button" class="btn" id="bkout">下載備份</button><button type="button" class="btn" id="bkin">從備份還原</button></div>
+    <input type="file" id="bkfile" accept=".json,application/json" aria-label="匯入備份檔">
+    <p id="bkmsg" role="status"></p>
+  </div>
+  </details>
+  <div class="tags"><span>免費</span><span>可離線</span><span>加到桌面</span></div>
+  <p>「英語一點通」把 <b>國小到高中、大學</b> 的英語學習 App 集合在一個地方——<b>單字、文法、閱讀、句型、會考複習</b>，一站就能練。每個都<b>免費</b>、可<b>離線</b>使用，能加到手機或平板桌面當 App 開；學習進度只存在自己的裝置，<b>不上傳任何資料</b>。</p>
+  <p class="count">共 <span id="count">0</span> 個 App · 點一下開啟。加入主畫面：手機瀏覽器選單 →「加到主畫面」。</p>
+</div>
+</main>
+<footer class="rl-signature">
+  <div class="sig">
+    <span class="mk"><img class="on-light rl-sig-glyph" src="rl-mark-everest-navy.png" width="66" height="34" alt=""><img class="on-dark rl-sig-glyph" src="rl-mark-everest-white.png" width="66" height="34" alt=""><b>Mt. Everest</b><i>8,849 M</i></span>
+    <span class="rl-sig-rule"></span>
+    <p class="rl-sig-quote">多學一句英文，<br>世界就近一點。</p>
+  </div>
+  <p class="rl-sig-by">Ridgeline · by Lucas</p>
+  <p class="fine"><b>資料來源</b>：單字：國中小依<b>教育部課綱字表</b>、高中依大考中心參考詞彙，多益／托福為國際測驗常見字彙（非官方字表）；會考／考試題目取自<b>教育部心測中心（國中會考）、大學入學考試中心（學測・分科）</b>等公開歷屆試題；文法與閱讀為依課綱範圍編寫之原創題。皆為公開教育資源，僅供教學與自學參考。</p>
+  <details class="rl-disc"><summary>使用前須知</summary><p class="rl-disc-body fine">免責聲明：本站各 App 之單字、例句、題目與解析僅供學習參考，力求正確但仍可能有誤，且不代表任何官方立場；正式考試與課程請以教育部、大學入學考試中心及各校公告與教材為準。與各官方機構、出版社均無隸屬或合作關係，所引用之名稱與商標歸原權利人所有。各 App 的例句、翻譯與解析多由 AI 輔助撰寫，請自行查證。</p></details>
+  <p class="fine">© 2026 Lucas　本站各 App 免費提供英語學習參考使用。程式與編排版面著作權屬作者，未經同意請勿重製、散布或作商業用途。各 App 內的官方試題、字表，以及介面字型、圖示等第三方內容各依其原授權條款使用，詳見各 App 頁尾標示的來源與授權。</p>
+<!--RL_FEEDBACK_START--><p class="fine">發現問題？<a class="mail" href="mailto:weiwynn8899@gmail.com?subject=App%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1%EF%BC%8D922_english-public">回報給開發者</a></p><!--RL_FEEDBACK_END-->
+</footer>
+</div>
+
+<dialog id="welcome" aria-labelledby="welcomeT">
+  <h3 id="welcomeT">歡迎使用 英語學習入口</h3>
+  <p>英語 App 家族總入口＋學習儀表板</p>
+  <p><b>找 App</b>：用搜尋或分類，找到你想學的那支。</p>
+  <p><b>學習儀表板</b>：看跨 App 的學習進度彙整。</p>
+  <p><b>安裝到桌面</b>：把入口裝起來，一點就到。</p>
+  <form method="dialog"><button class="btn">開始使用</button></form>
+</dialog>
+<dialog id="iosTip" aria-labelledby="iosT">
+  <h3 id="iosT">加到 iPad / iPhone 主畫面</h3>
+  <ol><li>用 <b>Safari</b> 開啟本頁</li><li>點「分享」按鈕</li><li>往下找「<b>加入主畫面</b>」</li><li>右上按「新增」完成</li></ol>
+  <form method="dialog"><button class="btn">知道了</button></form>
+</dialog>
+<dialog id="offnote" aria-labelledby="offT">
+  <h3 id="offT">目前離線，這支還沒下載</h3>
+  <p>「<span id="offName"></span>」還沒在這台裝置開過，離線時打不開。<br>連上網路開過一次後，之後就能離線使用。</p>
+  <form method="dialog"><button class="btn">知道了</button></form>
+</dialog>
+<script>
+"use strict";
+/* 要新增 App：在 APPS 加一筆。mark＝書背上的字／group＝分類（順序見 GROUP_ORDER） */
+const APPS = [
+  { name:"學習計畫日曆", desc:"國中三年計畫：月曆＋每日任務，完成升忍者等級。", mark:"曆", group:"學習規劃", url:"https://fullmodel-star.github.io/study-planner/" },
+  { name:"國小1200", desc:"教育部課綱基礎 1200 字。翻卡＋間隔複習，打好國小英語底子。", mark:"1200", group:"單字", url:"https://fullmodel-star.github.io/english1200/" },
+  { name:"國中2000", desc:"國中必備 2000 字，依主題分類、由易到難，會考單字一次備齊。", mark:"2000", group:"單字", url:"https://fullmodel-star.github.io/english2000/" },
+  { name:"高中6000", desc:"高中進階 6000 字，銜接學測、指考的字彙量。", mark:"6000", group:"單字", url:"https://fullmodel-star.github.io/english6000/" },
+  { name:"學測必考單字", desc:"大考中心 110-115 實考 2570 字，按頻率分級，翻卡＋測驗＋發音。", mark:"2570", group:"單字", url:"https://fullmodel-star.github.io/gsat-core/" },
+  { name:"英語單字", desc:"國小到大學 7,303 個英文單字，每天幾分鐘複習＋新字；國中、高中、會考、學測、英檢、多益、托福字本都能選。", mark:"7303", group:"單字", url:"https://english7300.pages.dev/" },
+  { name:"職場英文單字（多益常考）", desc:"職場商用 874 字，含詞性／音標／例句，翻卡＋間隔複習。", mark:"874", group:"檢定 · 職場", url:"https://fullmodel-star.github.io/toeic-vocab/" },
+  { name:"留學英文單字（托福常考）", desc:"留學學術 896 字，含詞性／音標／例句，翻卡＋間隔複習。", mark:"896", group:"檢定 · 職場", url:"https://fullmodel-star.github.io/toefl-vocab/" },
+  { name:"國中英語句型", desc:"把單字排成正確句子，邊玩邊練語感與句型。", mark:"句", group:"文法 · 句型", url:"https://fullmodel-star.github.io/englishS/" },
+  { name:"文法片語守衛戰", desc:"即時塔防：答對文法、片語題升級塔、召喚神獸、打倒魔王，闖過 3 大陸 49 關。", mark:"塔", group:"遊戲化複習", url:"https://fullmodel-star.github.io/grammar-guard/" },
+  { name:"國中會考複習", desc:"會考歷屆真題重點：字彙／文法／閱讀，即時解析。", mark:"會", group:"會考 · 考試", url:"https://fullmodel-star.github.io/cap-english/" },
+  { name:"學測複習", desc:"學測歷屆真題重點：字彙／文法／閱讀＋解析。", mark:"學", group:"會考 · 考試", url:"https://fullmodel-star.github.io/gsat-english/" },
+  { name:"英語歷屆題庫", desc:"會考＋學測官方歷屆整卷模擬（計時）＋弱點診斷＋錯題本，含聽力；上方可切換會考｜學測。", mark:"卷", group:"會考 · 考試", url:"https://fullmodel-star.github.io/cap-qbank/?exam=cap" },
+  { name:"旅遊英文", desc:"全家出國會話：情境關卡、SOS 急救句、全句庫搜尋，出國隨查隨用。", mark:"旅", group:"旅遊 · 生活", url:"https://fullmodel-star.github.io/travel-english/" },
+  { name:"家庭生活英語", desc:"在家的一天 10 大情境對話＋角色扮演。", mark:"家", group:"旅遊 · 生活", url:"https://fullmodel-star.github.io/family-english/" },
+  { name:"校園生活英語", desc:"上學開口說 10 大校園情境對話＋角色扮演。", mark:"校", group:"旅遊 · 生活", url:"https://fullmodel-star.github.io/campus-english/" },
+  { name:"生活辦事英文", desc:"銀行／郵局／看醫生…13 大辦事情境會話＋救急句。", mark:"辦", group:"旅遊 · 生活", url:"https://fullmodel-star.github.io/errand-english/" },
+  { name:"社交英文", desc:"打招呼／邀約／道歉／安慰／告白…13 大社交情感情境，自然開口。", mark:"友", group:"旅遊 · 生活", url:"https://fullmodel-star.github.io/social-english/" }
+];
+const GROUP_ORDER = ["學習規劃","單字","檢定 · 職場","文法 · 句型","遊戲化複習","會考 · 考試","旅遊 · 生活"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function openDlg(d){ if(d.open) return; if(d.showModal) d.showModal(); else d.setAttribute("open",""); }
+/* 點灰底關閉 */
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => {
+  if(e.target !== d || !d.close) return;
+  const r = d.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+}));
+
+/* ===== 「⬅ 入口」要回得到正確的家 =====
+   對外 hub 也要掛 ?hub=<自己的網址>。少了這個，從公開入口進 App 的人若上次是從家庭 hub
+   進來的，localStorage 還記著家庭 hub → 按「⬅ 入口」會被送去家庭入口（撞密碼牆）。 */
+const HUB_SELF = "https://fullmodel-star.github.io/english-apps/";
+function withHub(u){ try{ const x = new URL(u); x.searchParams.set("hub", HUB_SELF); return x.toString(); }catch(e){ return u; } }
+document.querySelectorAll("a[data-hub]").forEach(a => { a.href = withHub(a.getAttribute("href")); });
+
+/* ===== App 清單與搜尋 ===== */
+function row(a){
+  return `<li class="app g${GROUP_ORDER.indexOf(a.group)}"><a class="card" href="${withHub(a.url)}"><span class="mark" aria-hidden="true">${a.mark}</span><span class="tx"><b class="nm">${a.name}</b><span class="ds">${a.desc}</span></span><span class="ar" aria-hidden="true">→</span></a></li>`;
+}
+function render(){
+  const q = $("q").value.trim().toLowerCase(), list = $("list");
+  $("count").textContent = APPS.length;
+  list.className = q ? "searching" : "";
+  let h = "", nav = "";
+  if(q){
+    const sc = a => { const n = a.name.toLowerCase(); return n.indexOf(q)===0 ? 0 : n.includes(q) ? 1 : a.group.toLowerCase().includes(q) ? 2 : 3; };
+    const hit = APPS.filter(a => (a.name+a.desc+a.group).toLowerCase().includes(q)).map((a,i)=>[a,i]).sort((x,y)=>sc(x[0])-sc(y[0])||x[1]-y[1]).map(x=>x[0]);
+    if(hit.length){
+      h = `<section class="grp g0" id="g0"><h2>搜尋結果（${hit.length}）</h2><ul>${hit.map(row).join("")}</ul></section>`;
+      nav = `<a href="#g0">搜尋結果（${hit.length}）</a>`;
+    } else {
+      h = `<div class="empty"><p>找不到符合「${esc(q)}」的 App</p><p>試試這些關鍵字：</p><div class="sugRow">`
+        + ["單字","文法","會考","學測","國小","國中","高中","旅遊"].map(s=>`<button type="button" class="sugBtn" data-sug="${s}">${s}</button>`).join("")
+        + `</div><button type="button" class="btn" data-clear="1">清除搜尋，看全部 App</button></div>`;
+    }
+  } else {
+    GROUP_ORDER.forEach((g,i) => {
+      h += `<section class="grp g${i}" id="g${i}"><h2><i aria-hidden="true">${i+1}</i>${g}</h2><ul>${APPS.filter(a=>a.group===g).map(row).join("")}</ul></section>`;
+      nav += `<a href="#g${i}">${g}</a>`;
+    });
+  }
+  list.innerHTML = h;
+  $("chips").innerHTML = nav + `<a href="#hubmore" data-dash="1">我的進度</a>`;
+  spy();
+}
+/* 分區列：目前所在分區加粗 */
+function spy(){
+  const as = $("chips").querySelectorAll("a"); if(!as.length) return;
+  let cur = $("q").value.trim() ? -1 : 0, best = -Infinity;
+  if(window.matchMedia && matchMedia("(min-width:900px)").matches){ cur = -1; as.forEach((a,i) => { if(a.getAttribute("href") === location.hash) cur = i; }); }
+  else as.forEach((a,i) => { const e = $(a.getAttribute("href").slice(1)); if(!e) return; const t = e.getBoundingClientRect().top; if(t < innerHeight*0.4 && t > best){ best = t; cur = i; } });
+  as.forEach((a,i) => { a.classList.toggle("on", i===cur); if(i===cur) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+}
+$("q").addEventListener("input", render);
+$("list").addEventListener("click", e => {
+  const t = e.target.closest("[data-sug],[data-clear]"); if(!t) return;
+  $("q").value = t.getAttribute("data-sug") || ""; render(); $("q").scrollIntoView({block:"start"});
+});
+$("chips").addEventListener("click", e => { if(e.target.closest("[data-dash]")) $("hubmore").open = true; });
+window.addEventListener("scroll", spy, {passive:true});
+window.addEventListener("hashchange", spy);
+window.addEventListener("resize", spy);
+
+/* ===== 學習紀錄（跨 App 彙整，同網域 localStorage 互通；只讀，不改）===== */
+function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)) || null }catch(e){ return null } }
+const EXAM_APPS = [
+  {p:"cap",  name:"國中會考複習", url:"https://fullmodel-star.github.io/cap-english/",  color:"#e84393"},
+  {p:"gsat", name:"學測複習",     url:"https://fullmodel-star.github.io/gsat-english/", color:"#0ea5a5"}
+];
+const VOCAB_APPS = [
+  {k:"engpomo_v1_1200", name:"國小1200", url:"https://fullmodel-star.github.io/english1200/", color:"#2eb872"},
+  {k:"engpomo_v1_2000", name:"國中2000", url:"https://fullmodel-star.github.io/english2000/", color:"#e8504f"},
+  {k:"engpomo_v1_6000", name:"高中6000", url:"https://fullmodel-star.github.io/english6000/", color:"#f5a623"},
+  {k:"engpomo_v1_toeic", name:"職場英文單字（多益常考）", url:"https://fullmodel-star.github.io/toeic-vocab/", color:"#1e40af"},
+  {k:"engpomo_v1_toefl", name:"留學英文單字（托福常考）", url:"https://fullmodel-star.github.io/toefl-vocab/", color:"#14532d"}
+];
+const QBANK_APPS = [
+  {k:"cap_qb_v1",  name:"會考英語題庫", url:"https://fullmodel-star.github.io/cap-qbank/?exam=cap",  color:"#4338ca"},
+  {k:"gsat_qb_v1", name:"學測英語題庫", url:"https://fullmodel-star.github.io/cap-qbank/?exam=gsat", color:"#0e7490"}
+];
+const CONV_APPS = [
+  {k:"trip_en_global",   name:"旅遊英文",     url:"https://fullmodel-star.github.io/travel-english/", color:"#0ea5e9"},
+  {k:"family_en_global", name:"家庭生活英語", url:"https://fullmodel-star.github.io/family-english/", color:"#e76f51"},
+  {k:"campus_en_global", name:"校園生活英語", url:"https://fullmodel-star.github.io/campus-english/", color:"#65a30d"},
+  {k:"life_en_global",   name:"生活辦事英文", url:"https://fullmodel-star.github.io/errand-english/", color:"#ea580c"},
+  {k:"social_en_global", name:"社交英文",     url:"https://fullmodel-star.github.io/social-english/", color:"#db2777"}
+];
+function renderProg(){
+  const nk = o => o && typeof o === "object" ? Object.keys(o).length : 0;
+  let words = 0, units = 0, wrong = 0, done = 0;
+  EXAM_APPS.forEach(a => { words += nk(readJSON(a.p+"_words")); units += nk(readJSON(a.p+"_units")); wrong += nk(readJSON(a.p+"_wrong")); });
+  VOCAB_APPS.forEach(a => { const S = readJSON(a.k); words += nk(S && S.srs); });
+  QBANK_APPS.forEach(a => { const S = readJSON(a.k); done += nk(S && S.rec); });
+  $("prog").innerHTML = `<span>我的進度：已學單字 <b>${words}</b></span><span>已答題數 <b>${done+units}</b></span><span>錯題 <b>${wrong}</b></span>`;
+}
+function dapp(a, meta){
+  return `<a class="dapp" href="${withHub(a.url)}"><i style="--c:${a.color}"></i><div><div class="dnm">${a.name}</div><div class="dmeta">${meta}</div></div><span class="dgo">開啟 →</span></a>`;
+}
+function renderDash(){
+  const now = Date.now();
+  let allWords = [], examWrong = 0, units = 0, exPer = [], any = false;
+  EXAM_APPS.forEach(a => {
+    const w = readJSON(a.p+"_words")||{}, wr = readJSON(a.p+"_wrong")||{}, un = readJSON(a.p+"_units")||{};
+    const nw = Object.keys(w).length, nwr = Object.keys(wr).length, nu = Object.keys(un).length;
+    if(nw||nwr||nu) any = true;
+    Object.keys(w).forEach(k => allWords.push({w:k, app:a.name}));
+    examWrong += nwr; units += nu; exPer.push({...a, nw, nwr, nu});
+  });
+  let vLearned = 0, vDue = 0, vPer = [];
+  VOCAB_APPS.forEach(a => {
+    const S = readJSON(a.k)||{}, srs = S.srs||{};
+    const learned = Object.keys(srs).length;
+    const due = Object.keys(srs).reduce((n,k) => { const e = srs[k]; return n+((e&&e.due&&e.due<=now)?1:0); }, 0);
+    if(learned) any = true;
+    vLearned += learned; vDue += due; vPer.push({...a, learned, due});
+  });
+  let qWrong = 0, qPer = [];
+  QBANK_APPS.forEach(a => {
+    const S = readJSON(a.k)||{}, rec = S.rec||{}, wr = S.wrong||[];
+    const done = Object.keys(rec).length, corr = Object.values(rec).filter(x=>x&&x.correct).length, nwr = Number(wr.length)||0;
+    if(done||nwr) any = true;
+    qWrong += nwr; qPer.push({...a, done, corr, nwr});
+  });
+  let cPer = [];
+  CONV_APPS.forEach(a => {
+    const S = readJSON(a.k)||{}, practiced = Object.keys(S.cards||{}).length;
+    if(practiced) any = true;
+    cPer.push({...a, practiced});
+  });
+  const el = $("dash");
+  if(!any){ el.innerHTML = '<h3>我的學習儀表板</h3><p class="hint">開始用各 App 學習後，這裡會自動彙整你的<b>已學單字、待複習與完成進度</b>。（資料只存在本裝置，不上傳）</p>'; return; }
+  const uniq = new Set(allWords.map(x=>x.w));
+  const review = examWrong+vDue+qWrong;
+  const sect = (title, items) => items ? `<h4>${title}</h4>${items}` : "";
+  const chips = allWords.slice().sort((x,y)=>x.w.localeCompare(y.w)).map(x=>`<span class="wchip" title="${esc(x.app)}">${esc(x.w)}</span>`).join("");
+  el.innerHTML = `<h3>我的學習儀表板</h3><div class="dstats">
+      <div class="dstat"><b>${vLearned}</b><span>已學單字</span></div>
+      <div class="dstat"><b class="${review?'warn':''}">${review}</b><span>今日待複習</span></div>
+      <div class="dstat"><b>${units}</b><span>完成單元</span></div></div>`
+    + sect("單字複習", vPer.filter(a=>a.learned).map(a=>dapp(a, `已學 ${a.learned} 字${a.due?'・<b class="warn">待複習 '+a.due+'</b>':"・已複習完 ✓"}`)).join(""))
+    + sect("官方題庫（整卷模擬）", qPer.filter(a=>a.done||a.nwr).map(a=>dapp(a, `作答 ${a.done} 題・答對率 ${a.done?Math.round(a.corr/a.done*100):0}%${a.nwr?'・<b class="warn">錯題 '+a.nwr+'</b>':""}`)).join(""))
+    + sect("會考・學測（講義）", exPer.filter(a=>a.nw||a.nwr||a.nu).map(a=>dapp(a, `生字 ${a.nw}・錯題 ${a.nwr}・完成 ${a.nu} 單元`)).join(""))
+    + sect("生活會話", cPer.filter(a=>a.practiced).map(a=>dapp(a, `已練 ${a.practiced} 句`)).join(""))
+    + (allWords.length ? `<details class="dwords"><summary>我的考試生字本（${uniq.size}）</summary><div>${chips}</div></details>` : "");
+}
+/* 我的複習：各 App 到期的錯題與生字（只總覽，點進去複習） */
+/* 網址要寫完整：合併站打包只換得到寫死的網址 */
+const NSMAP = {"english1200":["國小1200單字","https://fullmodel-star.github.io/english1200/"],"english2000":["國中2000單字","https://fullmodel-star.github.io/english2000/"],"english6000":["高中6000單字","https://fullmodel-star.github.io/english6000/"],"gsat-core":["學測必考單字","https://fullmodel-star.github.io/gsat-core/"],"toeic-vocab":["職場英文單字（多益常考）","https://fullmodel-star.github.io/toeic-vocab/"],"toefl-vocab":["留學英文單字（托福常考）","https://fullmodel-star.github.io/toefl-vocab/"],"englishS":["國中英語句型","https://fullmodel-star.github.io/englishS/"],"cap-english":["國中會考複習","https://fullmodel-star.github.io/cap-english/"],"gsat-english":["學測複習","https://fullmodel-star.github.io/gsat-english/"],"cap-qbank":["會考英語題庫","https://fullmodel-star.github.io/cap-qbank/"],"gsat-qbank":["學測英語題庫","https://fullmodel-star.github.io/cap-qbank/?exam=gsat"],"travel-english":["旅遊英文","https://fullmodel-star.github.io/travel-english/"],"family-english":["家庭生活英語","https://fullmodel-star.github.io/family-english/"],"campus-english":["校園生活英語","https://fullmodel-star.github.io/campus-english/"],"errand-english":["生活辦事英文","https://fullmodel-star.github.io/errand-english/"],"social-english":["社交英文","https://fullmodel-star.github.io/social-english/"]};
+function renderReview(){
+  const per = {}, now = Date.now();
+  [["engreview.wrong","w"],["engreview.words","v"]].forEach(([key,kind]) => {
+    const o = readJSON(key)||{};
+    Object.keys(o).forEach(k => { const e = o[k]; if(!e || !(e.due<=now) || !Object.prototype.hasOwnProperty.call(NSMAP, e.app)) return; (per[e.app] = per[e.app]||{w:0,v:0})[kind]++; });
+  });
+  const ids = Object.keys(per);
+  $("review").innerHTML = "<h3>我的複習</h3>" + (!ids.length
+    ? '<p class="hint">目前沒有待複習的錯題或生字。去各 App 練習，答錯的題目、閱讀點的生字，會分別留在<b>那支 App</b> 裡等你複習。</p>'
+    : '<p class="hint">點進該 App 複習自己的錯題與生字（各程度分開，不混在一起）</p>' + ids.map(id => { const p = per[id];
+        return `<a class="dapp" href="${withHub(NSMAP[id][1])}"><i style="--c:var(--red)"></i><div><div class="dnm">${NSMAP[id][0]}</div><div class="dmeta">${p.w?'錯題 '+p.w+' 題':''}${p.w&&p.v?'・':''}${p.v?'生字 '+p.v+' 個':''}</div></div><span class="dgo">去複習 →</span></a>`; }).join(""));
+}
+function renderRecords(){ [renderProg, renderDash, renderReview].forEach(f => { try{ f(); }catch(e){ console.warn(e); } }); }
+
+render();
+renderRecords();
+window.addEventListener("pageshow", e => { if(e.persisted) renderRecords(); });
+
+/* ===== restore scroll when coming back from an app via its back-to-hub button ===== */
+(function(){
+  const K = "hubScrollY";
+  addEventListener("pagehide", () => { try{ sessionStorage.setItem(K, JSON.stringify({y: Math.round(scrollY), t: Date.now()})); }catch(e){} });
+  let o = null; try{ o = JSON.parse(sessionStorage.getItem(K) || "null"); sessionStorage.removeItem(K); }catch(e){}
+  const nav = performance.getEntriesByType("navigation")[0];
+  const fromApp = document.referrer && document.referrer.indexOf(location.origin) === 0 && document.referrer.indexOf("/english-apps/") < 0;
+  if(o && o.y > 0 && Date.now() - o.t < 6*3600e3 && fromApp && !(nav && nav.type === "reload")){
+    const go = () => scrollTo({top: o.y, behavior: "instant"});
+    go(); addEventListener("load", go); setTimeout(go, 300);
+  }
+})();
+
+/* ===== 繼續上次：記住最近點的 App，橘鈕只在有紀錄時出現 ===== */
+(function(){
+  const K = "hub922.last";
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.card,.who a"); if(!a || a.id==="cta") return;
+    const n = a.querySelector(".nm"), nm = n ? n.textContent : (a.querySelector("span")||a).textContent;
+    try{ localStorage.setItem(K, JSON.stringify({u:a.getAttribute("href"), n:String(nm).trim().slice(0,24)})); }catch(_){}
+  }, true);
+  let r = null; try{ r = JSON.parse(localStorage.getItem(K)||"null"); }catch(_){}
+  if(r && r.u && /^https:\/\/fullmodel-star\.github\.io\//.test(r.u)){
+    const c = $("cta"); c.href = r.u; c.querySelector("b").textContent = "繼續：" + r.n; c.hidden = false;
+  }
+})();
+
+/* ===== 說明、首次歡迎、分享 ===== */
+(function(){
+  const K = "engwc.english-hub.done", w = $("welcome");
+  const done = () => { try{ localStorage.setItem(K,"1"); }catch(e){} };
+  w.addEventListener("close", done);
+  $("helpBtn").addEventListener("click", () => openDlg(w));
+  let seen = null; try{ seen = localStorage.getItem(K); }catch(e){}
+  if(!seen){
+    $("wcbar").hidden = false; done();
+    $("wcok").addEventListener("click", () => { $("wcbar").hidden = true; });
+  }
+  $("shareBtn").addEventListener("click", () => {
+    window.open("https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent('https://fullmodel-star.github.io/english-apps/') + "&text=" + encodeURIComponent('英語App家族｜稜線'), "_blank", "noopener");
+  });
+})();
+
+/* ===== 備份與還原（檔案格式 engbak-1，與舊版互通）===== */
+(function(){
+  const VER = "engbak-1";
+  /* ⚠️ 密碼類一律不備份 —— 備份檔裡放明文密碼＝鎖跟鑰匙放一起 */
+  const SECRET = /(^|[._])pw$|_pw$|teacherPin|password/i;
+  const b2b = b => { const s = atob(b), a = new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a.buffer; };
+  const ab2b64 = buf => { let b = ""; const u = new Uint8Array(buf); for(let i=0;i<u.length;i++) b += String.fromCharCode(u[i]); return btoa(b); };
+  const say = (m, cls) => { const e = $("bkmsg"); e.className = cls||""; e.textContent = m; };
+  function collect(){
+    const o = {}; let n = 0;
+    for(let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i);
+      if(SECRET.test(k)) continue;
+      o[k] = localStorage.getItem(k); n++;
+    }
+    return {keys:o, n};
+  }
+  async function keyFrom(pw, salt, iter){
+    const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:iter, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+  }
+  /* 下載在最上層文件做：hub 上鎖後跑在 srcdoc iframe 裡，iframe 下載權限有變數 */
+  function download(name, text){
+    let d = document;
+    try{ if(window.top && window.top.document) d = window.top.document; }catch(e){}
+    const url = URL.createObjectURL(new Blob([text], {type:"application/json"}));
+    const a = d.createElement("a"); a.href = url; a.download = name;
+    (d.body||d.documentElement).appendChild(a); a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+  }
+  /* 備份檔用哪個密碼加密 —— 只認家庭 hub 的鎖密碼（lock_*_pw），不撈其他 App 的密碼 */
+  function pwOf(){
+    for(let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i);
+      if(/^lock_.*_pw$/.test(k)){ const v = localStorage.getItem(k); if(v) return v; }
+    }
+    return null;
+  }
+  async function decryptWith(raw, pw){
+    const k = await keyFrom(pw, new Uint8Array(b2b(raw.salt)), raw.iter);
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:new Uint8Array(b2b(raw.iv))}, k, b2b(raw.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function unlock(raw){
+    const cand = pwOf();
+    if(cand){ try{ return await decryptWith(raw, cand); }catch(e){} }
+    for(let i=0;i<3;i++){
+      const pw = prompt(i===0 ? "請輸入備份檔的密碼（就是你進這個入口用的通行密碼）：" : "密碼不對，再試一次：");
+      if(!pw) throw new Error("取消");
+      try{ return await decryptWith(raw, pw); }catch(e){}
+    }
+    throw new Error("密碼不正確，解不開這個備份檔");
+  }
+  $("bkout").addEventListener("click", async () => {
+    const btn = $("bkout"); btn.disabled = true; say("打包中…");
+    try{
+      const pw = pwOf() || prompt("設定一個備份密碼（還原時要輸入同一個）：");
+      if(!pw){ btn.disabled = false; say("取消"); return; }
+      const c = collect();
+      const body = JSON.stringify({v:VER, at:new Date().toISOString(), origin:location.origin, n:c.n, keys:c.keys});
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 150000;
+      const k = await keyFrom(pw, salt, iter);
+      const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, k, new TextEncoder().encode(body));
+      const out = {__:"english-family-backup", v:VER, iter, salt:ab2b64(salt.buffer), iv:ab2b64(iv.buffer), ct:ab2b64(ct)};
+      const d = new Date(), p = x => String(x).padStart(2,"0");
+      download("英語學習備份-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".json", JSON.stringify(out));
+      say("✓ 已下載備份（"+c.n+" 筆紀錄，已用通行密碼加密）\n把它存到雲端或另一台裝置就安全了。", "ok");
+    }catch(e){ say("× 備份失敗："+e.message, "bad"); }
+    btn.disabled = false;
+  });
+  $("bkin").addEventListener("click", () => $("bkfile").click());
+  $("bkfile").addEventListener("change", async ev => {
+    const f = ev.target.files && ev.target.files[0]; if(!f) return;
+    ev.target.value = "";
+    say("讀取中…");
+    try{
+      const raw = JSON.parse(await f.text());
+      if(raw.__ !== "english-family-backup") throw new Error("這不是英語學習的備份檔");
+      const data = await unlock(raw);
+      /* 匯入前一定要讓人看清楚：拿舊備份蓋掉新進度是不可逆的 */
+      const cur = collect();
+      const when = new Date(data.at), ago = Math.round((Date.now()-when.getTime())/86400000);
+      const msg = "備份日期："+when.toLocaleString("zh-TW")+"（"+(ago<=0?"今天":ago+" 天前")+"）\n"
+        + "備份裡有 "+data.n+" 筆紀錄\n這台裝置現在有 "+cur.n+" 筆\n\n"
+        + "還原會用備份的內容覆蓋這台裝置上同名的紀錄。\n"
+        + (data.n<cur.n ? "⚠ 備份的筆數比現在少，可能是比較舊的檔案。\n" : "")
+        + "\n確定要還原嗎？";
+      if(!confirm(msg)){ say("已取消，沒有動到任何東西"); return; }
+      let n = 0;
+      for(const key in data.keys){
+        if(SECRET.test(key)) continue;
+        localStorage.setItem(key, data.keys[key]); n++;
+      }
+      say("✓ 已還原 "+n+" 筆紀錄。重新整理後生效…", "ok");
+      setTimeout(() => { (window.top||window).location.reload(); }, 1200);
+    }catch(e){ say("× 還原失敗："+e.message, "bad"); }
+  });
+})();
+
+/* ===== 安裝到桌面 ===== */
+(function(){
+  let dp = null;
+  const btn = $("installBtn");
+  const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function ren(){
+    btn.hidden = standalone() || !(dp || ios());
+    btn.textContent = dp ? "把「英語一點通」加到桌面" : "加到 iPad / iPhone 主畫面";
+  }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); dp = e; ren(); });
+  window.addEventListener("appinstalled", () => { dp = null; ren(); });
+  btn.addEventListener("click", () => {
+    if(!dp){ openDlg($("iosTip")); return; }
+    const d = dp;
+    try{ const r = d.prompt(); if(r && r.catch) r.catch(()=>{}); }catch(e){}
+    Promise.resolve(d.userChoice).catch(()=>{}).then(() => { dp = null; ren(); });
+  });
+  ren();
+})();
+
+/* ===== 離線：還沒在這台裝置開過的子 App 事前標示，點了先說明 ===== */
+(function(){
+  const off = () => navigator.onLine === false;
+  /* 只管本家族的子 App 連結（同網域或 *.github.io） */
+  function appUrl(a){
+    try{
+      const u = new URL(a.getAttribute("href"), location.href);
+      if(u.origin===location.origin && u.pathname===location.pathname) return null;
+      if(u.origin!==location.origin && !/\.github\.io$/.test(u.hostname)) return null;
+      u.search = ""; u.hash = ""; return u;
+    }catch(e){ return null; }
+  }
+  /* Cache Storage 綁 origin：各子 App 自己的快取這裡查得到＝開過、可離線開 */
+  function has(u){
+    if(!("caches" in window)) return Promise.resolve(true);
+    const base = u.href.replace(/index\.html$/,"");
+    return caches.match(base,{ignoreSearch:true})
+      .then(r => r || caches.match(base.replace(/\/?$/,"/")+"index.html",{ignoreSearch:true}))
+      .then(r => !!r).catch(() => true);
+  }
+  document.addEventListener("click", e => {
+    if(!off()) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+    const u = appUrl(a); if(!u) return;
+    e.preventDefault();
+    const nm = a.querySelector(".nm,.dnm,.who span,.cta b");
+    const name = ((nm||a).textContent||"").replace(/\s+/g," ").trim().slice(0,24);
+    const href = a.href;
+    has(u).then(ok => {
+      if(!ok){ $("offName").textContent = name; openDlg($("offnote")); return; }
+      location.href = href;
+    });
+  }, true);
+  function mark(){
+    $("offbar").hidden = !off();
+    document.querySelectorAll("a.card,.who a,#cta").forEach(a => {
+      if(!off()){ a.classList.remove("nc"); return; }
+      const u = appUrl(a); if(u) has(u).then(ok => a.classList.toggle("nc", !ok));
+    });
+  }
+  mark();
+  window.addEventListener("offline", mark); window.addEventListener("online", mark);
+  new MutationObserver(() => { if(off()) mark(); }).observe($("list"), {childList:true});
+})();
+
+/* ===== Service Worker 與新版提示 ===== */
+(function(){
+  if(!("serviceWorker" in navigator)) return;
+  const sw = navigator.serviceWorker;
+  let hadCtl = !!sw.controller, reloading = false, reg = null, shown = false;
+  const reload = () => { if(!reloading){ reloading = true; location.reload(); } };
+  /* 首次安裝接管不重載；之後換版才重載 */
+  sw.addEventListener("controllerchange", () => { if(!hadCtl){ hadCtl = true; return; } reload(); });
+  function banner(){
+    if(shown) return; shown = true;
+    const b = document.createElement("div"); b.id = "famUpdateBanner";
+    b.innerHTML = '<div><b>有新版本可用</b><br>點「立即更新」套用最新版</div><button type="button" class="btn" id="famUpdGo">立即更新</button><button type="button" class="btn" id="famUpdX" aria-label="關閉">×</button>';
+    document.body.appendChild(b);
+    $("famUpdX").onclick = () => b.remove();
+    $("famUpdGo").onclick = () => {
+      const w = reg && reg.waiting;
+      if(!w){ location.reload(); return; }
+      ["SKIP_WAITING","skipWaiting",{type:"SKIP_WAITING"}].forEach(m => { try{ w.postMessage(m); }catch(e){} });
+      b.remove(); setTimeout(reload, 1800);
+    };
+  }
+  sw.register("sw.js").then(r => {
+    reg = r;
+    if(r.waiting && sw.controller) banner();
+    r.addEventListener("updatefound", () => { const n = r.installing; if(n) n.addEventListener("statechange", () => { if(n.state==="installed" && sw.controller) banner(); }); });
+    r.update().catch(()=>{});
+    setInterval(() => r.update().catch(()=>{}), 30*60*1000);
+  }).catch(()=>{});
+})();
+</script>
+<!--RL_UPDATE_OPEN_START-->
+<script>
+/* 2026-10-19 全家族：打開時套用已下載好的新版（母版 04_管理工具\PWA新鮮度\rl_update_open.html，apply.py 套用，不要手改）。
+   原本更新提示只在「當下偵測到新版」才跳；新版在背景裝好或第一次沒按，之後每次打開都不再提示，手機 PWA 常不真的關 → 一直卡舊版。
+   這裡：打開後 10 秒內發現有等待中的新版就直接換（剛打開還沒操作，不打斷）；使用中才偵測到的新版仍走 App 原本的提示。回到前景時主動檢查新版。 */
+(function(){
+  if (window.__rlUpdOpen || !('serviceWorker' in navigator)) return; window.__rlUpdOpen = 1;
+  var t0 = Date.now(), done = false;
+  function apply(w){
+    if (done || !w || !navigator.serviceWorker.controller) return; done = true;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){ if (window.__rlUpdReload) return; window.__rlUpdReload = 1; location.reload(); });
+    try { w.postMessage('SKIP_WAITING'); } catch (e) {}
+    try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+    try { w.postMessage({ action: 'skipWaiting' }); } catch (e) {}
+  }
+  function watch(reg){
+    if (!reg) return;
+    if (reg.waiting && Date.now() - t0 < 10000) apply(reg.waiting);
+    function track(n){ if (n) n.addEventListener('statechange', function(){ if (n.state === 'installed' && Date.now() - t0 < 10000) apply(reg.waiting || n); }); }
+    track(reg.installing);
+    reg.addEventListener('updatefound', function(){ track(reg.installing); });
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') reg.update().catch(function(){}); });
+  }
+  function go(){ navigator.serviceWorker.getRegistration().then(watch).catch(function(){}); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
+<!--RL_UPDATE_OPEN_END-->
+</body>
+</html>
